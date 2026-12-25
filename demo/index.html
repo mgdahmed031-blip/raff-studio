@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نموذج متجر حيّ — أصالة اليمن | وَصل ستوديو</title>
+  <meta name="description" content="تجربة حية لمتجر رقمي عربي سريع مع سلة شراء، تصنيفات، أكواد خصم، وطلب مباشر عبر واتساب.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <div class="demo-banner">
+    <div class="container demo-banner-inner">
+      <span>هذا نموذج متجر حيّ قابل للتخصيص لأي مشروع خلال دقائق — جرّب كود الخصم: <strong>WASL10</strong></span>
+      <a href="../index.html">← العودة إلى وَصل ستوديو</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">أ</span>
+        <span>
+          <span id="storeName">أصالة اليمن</span>
+          <span class="brand-sub">DEMO STORE</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a class="btn btn-secondary btn-sm" href="../index.html#pricing">اطلب متجراً مثله</a>
+        <button class="btn btn-primary btn-sm" type="button" id="openCartBtn">
+          السلة <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="store-hero">
+      <h1 id="storeHeroTitle">متجر أصالة اليمن</h1>
+      <p id="storeSubtitle">منتجات يمنية طبيعية منتقاة · نموذج حيّ من وَصل ستوديو</p>
+    </section>
+
+    <div class="toolbar">
+      <div class="filter-row" id="categoryFilters" aria-label="تصنيفات المنتجات"></div>
+      <label class="sr-only" for="searchInput">ابحث عن منتج</label>
+      <input class="search-input" id="searchInput" type="search" placeholder="ابحث عن منتج...">
+    </div>
+
+    <section class="products-grid" id="productsGrid" aria-label="المنتجات"></section>
+  </main>
+
+  <div class="drawer-backdrop" id="cartDrawer" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="modal-head">
+        <h3 id="cartTitle">سلة الطلب</h3>
+        <button class="icon-btn" type="button" id="closeCartBtn" aria-label="إغلاق السلة">×</button>
+      </div>
+
+      <div class="drawer-items" id="cartItems"></div>
+
+      <div>
+        <div class="promo-row">
+          <label class="sr-only" for="promoInput">كود الخصم</label>
+          <input id="promoInput" type="text" maxlength="20" placeholder="كود الخصم (مثال: WASL10)">
+          <button class="btn btn-secondary btn-sm" type="button" id="applyPromoBtn">تطبيق</button>
+        </div>
+
+        <div class="cart-summary" id="cartSummary"></div>
+
+        <div class="checkout-fields">
+          <label class="sr-only" for="buyerName">الاسم</label>
+          <input id="buyerName" type="text" maxlength="80" placeholder="اسمك الكامل">
+          <label class="sr-only" for="buyerCity">المدينة / العنوان</label>
+          <input id="buyerCity" type="text" maxlength="120" placeholder="المدينة أو الحي للتوصيل">
+        </div>
+
+        <button class="btn btn-whatsapp btn-full" type="button" id="checkoutBtn">إرسال الطلب عبر واتساب</button>
+        <div class="form-feedback" id="cartFeedback" hidden></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="store-data.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
