@@ -1,0 +1,9 @@
+.git
+.github
+docs
+README.md
+_headers
+netlify.toml
+vercel.json
+wrangler.jsonc
+.assetsignore
