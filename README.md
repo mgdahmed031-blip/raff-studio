@@ -1,24 +1,28 @@
-# وَصل ستوديو | Wasl Studio
+# رَفّ ستوديو | RAFF STUDIO
 
-مشروع رقمي جاهز للانطلاق **برأس مال $0** — يقدم خدمة بناء متاجر عربية سريعة بطلب مباشر عبر واتساب، ومعه:
+منصة خدمة رقمية عربية جاهزة برأس مال **$0** لبناء متاجر إلكترونية سريعة **مرتبطة بجدول Google Sheet مجاني** (يعدّل التاجر أسعاره ومنتجاته من جواله بدون كود) مع سلة شراء وطلب مباشر عبر واتساب.
 
-1. **صفحة هبوط كاملة للبيع** (`index.html`) مع باقات، حاسبة توفير الوقت، أسئلة شائعة، ونموذج طلب يجهّز رسالة واتساب.
-2. **نموذج متجر تفاعلي حيّ وقابل لإعادة الاستخدام** (`demo/index.html`) مع تصنيفات، بحث، سلة شراء، كود خصم (`WASL10`)، وإرسال الطلب إلى واتساب.
-3. **إعداد مركزي في ملف واحد** (`config.js`) لتعديل الاسم والأسعار ورقم واتساب خلال دقيقة.
-4. **حقيبة إطلاق المشروع كاملة** داخل `docs/`:
-   - [خطة العمل (`docs/business-plan.md`)](docs/business-plan.md)
-   - [حقيبة التسويق والرسائل الجاهزة (`docs/marketing-kit.md`)](docs/marketing-kit.md)
-   - [دليل التسليم للعملاء (`docs/sop-delivery.md`)](docs/sop-delivery.md)
-   - [قائمة قرارات المالك المالية والقانونية (`docs/legal-financial-checklist.md`)](docs/legal-financial-checklist.md)
-5. **نشر تلقائي مجاني** عبر GitHub Actions إلى **GitHub Pages** (`.github/workflows/deploy.yml`).
+## المكونات
+- **`index.html` / `styles.css` / `app.js` / `config.js`** — موقع بيع الخدمة بالهوية الجديدة (أخضر زمردي + عاجي + ذهبي)، مع الشعار، قسم Google Sheet، ومحوّل عملات عربي.
+- **`demo/`** — نموذج متجر تفاعلي حيّ («دار الأصالة»):
+  - `demo/sheets-sync.js` — مزامنة حية وآمنة مع Google Sheets CSV (يدعم العناوين العربية والإنجليزية).
+  - `demo/template-products.csv` — قالب جدول جاهز للاستيراد في Google Sheets.
+  - كود خصم تجريبي: `RAFF10`.
+- **`assets/images/`** — الشعار (`logo.jpg`, `favicon.png`) وصور المنتجات المحايدة لجميع الدول العربية.
+- **`docs/`** — خطة العمل، حقيبة التسويق، دليل Google Sheets، ودليل التسليم القياسي.
 
-## التفعيل السريع (دقيقتان)
-1. افتح `config.js` واستبدل `whatsappNumber: "9677XXXXXXXX"` برقم واتسابك الدولي بدون `+` أو مسافات.
-2. عدّل الأسعار المقترحة (`49` / `99` / `29`) إذا رغبت.
-3. اعمل `commit` و`push` إلى فرع `main` — سيتولى GitHub Actions التحقق ونشر التحديث تلقائياً على رابط GitHub Pages.
+## النشر على منصة ثانية (بدل GitHub Pages)
+هذا المستودع مجهّز بملفات إعداد رسمية للنشر الفوري المجاني خلال دقيقتين (ويفتح بسرعة عالية بدون VPN):
 
-## المعاينة المحلية
-```bash
-python3 -m http.server 8080
-```
-ثم افتح `http://localhost:8080` في المتصفح.
+### 1. Cloudflare Pages (الأكثر سرعةً واستقراراً — موصى به)
+1. افتح `https://dash.cloudflare.com` ← **Workers & Pages** ← **Create** ← **Pages** ← **Connect to Git**.
+2. اختر مستودع `mgdahmed031-blip/raff-studio`.
+3. اترك **Build command** فارغاً، وضع **Build output directory**: `/`.
+4. اضغط **Save and Deploy** ← ستحصل على رابط سريع مثل `https://raff-studio.pages.dev`.
+
+### 2. Netlify (جاهز بملف `netlify.toml`)
+1. افتح `https://app.netlify.com` ← **Add new site** ← **Import an existing project**.
+2. اختر `mgdahmed031-blip/raff-studio` ← اضغط **Deploy site**.
+
+### 3. Vercel (جاهز بملف `vercel.json`)
+1. افتح `https://vercel.com/new` ← استورد `mgdahmed031-blip/raff-studio` ← اضغط **Deploy**.

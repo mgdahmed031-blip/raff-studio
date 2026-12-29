@@ -3,25 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>نموذج متجر حيّ — أصالة اليمن | وَصل ستوديو</title>
-  <meta name="description" content="تجربة حية لمتجر رقمي عربي سريع مع سلة شراء، تصنيفات، أكواد خصم، وطلب مباشر عبر واتساب.">
+  <title>نموذج متجر حيّ — دار الأصالة | رَفّ ستوديو</title>
+  <meta name="description" content="تجربة حية لمتجر رقمي عربي سريع مرتبط بـ Google Sheet للتعديل من الجوال بدون كود، مع سلة شراء وطلب عبر واتساب.">
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="demo.css">
 </head>
 <body>
   <div class="demo-banner">
     <div class="container demo-banner-inner">
-      <span>هذا نموذج متجر حيّ قابل للتخصيص لأي مشروع خلال دقائق — جرّب كود الخصم: <strong>WASL10</strong></span>
-      <a href="../index.html">← العودة إلى وَصل ستوديو</a>
+      <span>نموذج متجر حيّ مرتبط بـ Google Sheet — جرّب كود الخصم: <strong>RAFF10</strong></span>
+      <a href="../index.html">← العودة إلى رَفّ ستوديو</a>
     </div>
   </div>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">أ</span>
+        <img class="brand-logo" src="../assets/images/logo.jpg" alt="شعار رَفّ ستوديو">
         <span>
-          <span id="storeName">أصالة اليمن</span>
+          <span id="storeName">دار الأصالة</span>
           <span class="brand-sub">DEMO STORE</span>
         </span>
       </a>
@@ -37,8 +38,15 @@
 
   <main class="container">
     <section class="store-hero">
-      <h1 id="storeHeroTitle">متجر أصالة اليمن</h1>
-      <p id="storeSubtitle">منتجات يمنية طبيعية منتقاة · نموذج حيّ من وَصل ستوديو</p>
+      <div>
+        <h1 id="storeHeroTitle">متجر دار الأصالة</h1>
+        <p id="storeSubtitle">منتجات طبيعية وهدايا منتقاة · نموذج حيّ من رَفّ ستوديو</p>
+      </div>
+
+      <div class="sync-bar">
+        <span class="sync-status" id="syncStatus">البيانات التجريبية المحلية</span>
+        <button class="btn btn-secondary btn-sm" type="button" id="openSheetModalBtn">ربط Google Sheet</button>
+      </div>
     </section>
 
     <div class="toolbar">
@@ -50,6 +58,7 @@
     <section class="products-grid" id="productsGrid" aria-label="المنتجات"></section>
   </main>
 
+  <!-- Cart Drawer -->
   <div class="drawer-backdrop" id="cartDrawer" hidden>
     <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
       <div class="modal-head">
@@ -62,7 +71,7 @@
       <div>
         <div class="promo-row">
           <label class="sr-only" for="promoInput">كود الخصم</label>
-          <input id="promoInput" type="text" maxlength="20" placeholder="كود الخصم (مثال: WASL10)">
+          <input id="promoInput" type="text" maxlength="20" placeholder="كود الخصم (مثال: RAFF10)">
           <button class="btn btn-secondary btn-sm" type="button" id="applyPromoBtn">تطبيق</button>
         </div>
 
@@ -72,7 +81,7 @@
           <label class="sr-only" for="buyerName">الاسم</label>
           <input id="buyerName" type="text" maxlength="80" placeholder="اسمك الكامل">
           <label class="sr-only" for="buyerCity">المدينة / العنوان</label>
-          <input id="buyerCity" type="text" maxlength="120" placeholder="المدينة أو الحي للتوصيل">
+          <input id="buyerCity" type="text" maxlength="120" placeholder="المدينة أو العنوان للتوصيل">
         </div>
 
         <button class="btn btn-whatsapp btn-full" type="button" id="checkoutBtn">إرسال الطلب عبر واتساب</button>
@@ -81,9 +90,42 @@
     </aside>
   </div>
 
+  <!-- Google Sheet Sync Modal -->
+  <div class="modal-backdrop" id="sheetModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sheetModalTitle">
+      <div class="modal-head">
+        <h3 id="sheetModalTitle">ربط المتجر بجدول Google Sheet</h3>
+        <button class="icon-btn" type="button" id="closeSheetModalBtn" aria-label="إغلاق">×</button>
+      </div>
+
+      <p class="helper-note">
+        1) أنشئ جدول Google Sheet واستورد إليه ملف <strong>template-products.csv</strong>.<br>
+        2) من القائمة اختر <strong>مشاركة (أي شخص لديه الرابط ← عارض)</strong> أو <strong>نشر على الويب بصيغة CSV</strong>.<br>
+        3) الصق رابط الجدول هنا واضغط <strong>مزامنة الآن</strong> — كل تعديل تجريه من جوالك سيظهر في المتجر فوراً!
+      </p>
+
+      <form class="form-grid" id="sheetForm">
+        <div class="field">
+          <label for="sheetUrlInput">رابط جدول Google Sheet</label>
+          <input id="sheetUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/..." dir="ltr">
+        </div>
+
+        <button class="btn btn-primary btn-full" type="submit" id="syncNowBtn">مزامنة الآن</button>
+      </form>
+
+      <div class="sheet-modal-actions">
+        <a class="btn btn-secondary btn-sm" href="template-products.csv" download="template-products.csv">تنزيل نموذج الجدول (CSV)</a>
+        <button class="btn btn-secondary btn-sm" type="button" id="resetSheetBtn">الرجوع للبيانات التجريبية</button>
+      </div>
+
+      <div class="form-feedback" id="sheetFeedback" hidden></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" hidden></div>
 
   <script src="store-data.js"></script>
+  <script src="sheets-sync.js"></script>
   <script src="demo.js"></script>
 </body>
 </html>

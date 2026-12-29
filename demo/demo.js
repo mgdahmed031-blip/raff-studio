@@ -1,6 +1,7 @@
 (function () {
   "use strict";
 
+  const STORAGE_KEY = "raff_demo_sheet_url";
   const store = window.DEMO_STORE || { products: [], categories: ["الكل"], promoCodes: {} };
   const currency = store.currency || "$";
   const hasRealWhatsApp =
@@ -8,11 +9,14 @@
     /^\d{8,15}$/.test(store.whatsappNumber.trim());
 
   const state = {
+    products: Array.isArray(store.products) ? store.products.slice() : [],
+    categories: Array.isArray(store.categories) ? store.categories.slice() : ["الكل"],
     category: "الكل",
     query: "",
     cart: new Map(),
     promoCode: null,
-    discountRate: 0
+    discountRate: 0,
+    activeSheetUrl: ""
   };
 
   function el(tag, className, text) {
@@ -31,7 +35,14 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toast.hidden = true;
-    }, 2400);
+    }, 2600);
+  }
+
+  function setSyncBadge(mode, label) {
+    const badge = document.getElementById("syncStatus");
+    if (!badge) return;
+    badge.className = mode === "live" ? "sync-status live" : mode === "error" ? "sync-status error" : "sync-status";
+    badge.textContent = label;
   }
 
   function renderHeader() {
@@ -43,7 +54,7 @@
   function renderFilters() {
     const row = document.getElementById("categoryFilters");
     row.textContent = "";
-    (store.categories || ["الكل"]).forEach((cat) => {
+    state.categories.forEach((cat) => {
       const btn = el("button", cat === state.category ? "filter-btn active" : "filter-btn", cat);
       btn.type = "button";
       btn.addEventListener("click", () => {
@@ -60,13 +71,13 @@
     grid.textContent = "";
     const q = state.query.trim().toLowerCase();
 
-    const filtered = (store.products || []).filter((p) => {
+    const filtered = state.products.filter((p) => {
       const catOk = state.category === "الكل" || p.category === state.category;
       const qOk =
         !q ||
         p.name.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q);
+        (p.description || "").toLowerCase().includes(q) ||
+        (p.category || "").toLowerCase().includes(q);
       return catOk && qOk;
     });
 
@@ -83,6 +94,9 @@
       img.src = p.image;
       img.alt = p.name;
       img.loading = "lazy";
+      img.addEventListener("error", () => {
+        img.src = "../assets/images/logo.jpg";
+      }, { once: true });
       imgWrap.appendChild(img);
       card.appendChild(imgWrap);
 
@@ -124,7 +138,7 @@
   function getTotals() {
     let subtotal = 0;
     state.cart.forEach((qty, id) => {
-      const prod = (store.products || []).find((p) => p.id === id);
+      const prod = state.products.find((p) => p.id === id);
       if (prod) subtotal += prod.price * qty;
     });
     const discount = Number((subtotal * state.discountRate).toFixed(2));
@@ -142,13 +156,13 @@
       itemsBox.appendChild(el("div", "empty-state", "السلة فارغة — أضف منتجاً لتجربة إرسال الطلب."));
     } else {
       state.cart.forEach((qty, id) => {
-        const prod = (store.products || []).find((p) => p.id === id);
+        const prod = state.products.find((p) => p.id === id);
         if (!prod) return;
 
         const row = el("div", "cart-item");
         const top = el("div", "cart-item-top");
         top.appendChild(el("span", "", prod.name));
-        top.appendChild(el("span", "", `${prod.price * qty}${currency}`));
+        top.appendChild(el("span", "", `${Number((prod.price * qty).toFixed(2))}${currency}`));
 
         const controls = el("div", "cart-item-controls");
         const qtyBox = el("div", "qty-box");
@@ -191,7 +205,7 @@
     const { subtotal, discount, total } = getTotals();
     const r1 = el("div", "summary-row");
     r1.appendChild(el("span", "", "المجموع الفرعي"));
-    r1.appendChild(el("span", "", `${subtotal}${currency}`));
+    r1.appendChild(el("span", "", `${Number(subtotal.toFixed(2))}${currency}`));
     summaryBox.appendChild(r1);
 
     if (discount > 0 && state.promoCode) {
@@ -205,6 +219,50 @@
     r3.appendChild(el("span", "", "الإجمالي التقديري"));
     r3.appendChild(el("span", "", `${total}${currency}`));
     summaryBox.appendChild(r3);
+  }
+
+  async function syncFromSheet(url, saveToStorage) {
+    if (!window.RaffSheetsSync) {
+      throw new Error("وحدة المزامنة غير متاحة.");
+    }
+    setSyncBadge("default", "جارٍ المزامنة مع Google Sheet...");
+    const result = await window.RaffSheetsSync.fetchProductsFromSheet(url, "../assets/images/logo.jpg");
+    state.products = result.products;
+    state.categories = result.categories;
+    state.category = "الكل";
+    state.activeSheetUrl = url;
+    state.cart.clear();
+    if (saveToStorage) {
+      try {
+        localStorage.setItem(STORAGE_KEY, url);
+      } catch {
+        // ignore storage restrictions
+      }
+    }
+    updateCartBadge();
+    renderFilters();
+    renderProducts();
+    renderCart();
+    setSyncBadge("live", `متزامن مع Google Sheet (${result.products.length} منتج)`);
+    return result.products.length;
+  }
+
+  function restoreLocalData() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+    state.products = Array.isArray(store.products) ? store.products.slice() : [];
+    state.categories = Array.isArray(store.categories) ? store.categories.slice() : ["الكل"];
+    state.category = "الكل";
+    state.activeSheetUrl = "";
+    state.cart.clear();
+    updateCartBadge();
+    renderFilters();
+    renderProducts();
+    renderCart();
+    setSyncBadge("default", "البيانات التجريبية المحلية");
   }
 
   function setupEvents() {
@@ -226,8 +284,53 @@
     drawer.addEventListener("click", (e) => {
       if (e.target === drawer) drawer.hidden = true;
     });
+
+    const sheetModal = document.getElementById("sheetModal");
+    const sheetFeedback = document.getElementById("sheetFeedback");
+    const sheetUrlInput = document.getElementById("sheetUrlInput");
+
+    document.getElementById("openSheetModalBtn").addEventListener("click", () => {
+      sheetFeedback.hidden = true;
+      sheetUrlInput.value = state.activeSheetUrl || store.googleSheetUrl || "";
+      sheetModal.hidden = false;
+      sheetUrlInput.focus();
+    });
+    document.getElementById("closeSheetModalBtn").addEventListener("click", () => {
+      sheetModal.hidden = true;
+    });
+    sheetModal.addEventListener("click", (e) => {
+      if (e.target === sheetModal) sheetModal.hidden = true;
+    });
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !drawer.hidden) drawer.hidden = true;
+      if (e.key === "Escape") {
+        if (!drawer.hidden) drawer.hidden = true;
+        if (!sheetModal.hidden) sheetModal.hidden = true;
+      }
+    });
+
+    document.getElementById("sheetForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rawUrl = sheetUrlInput.value.trim();
+      sheetFeedback.hidden = true;
+      try {
+        const count = await syncFromSheet(rawUrl, true);
+        sheetFeedback.textContent = `تم الربط بنجاح! تم تحميل ${count} منتج مباشرة من جدول Google Sheet.`;
+        sheetFeedback.hidden = false;
+        showToast("تم تحديث المتجر من Google Sheet");
+      } catch (err) {
+        setSyncBadge("error", "تعذّرت المزامنة — تُعرض البيانات المحلية");
+        sheetFeedback.textContent = err instanceof Error ? err.message : "تعذّر تحميل الجدول.";
+        sheetFeedback.hidden = false;
+      }
+    });
+
+    document.getElementById("resetSheetBtn").addEventListener("click", () => {
+      restoreLocalData();
+      sheetUrlInput.value = "";
+      sheetFeedback.textContent = "تم الرجوع للبيانات التجريبية المحلية بنجاح.";
+      sheetFeedback.hidden = false;
+      showToast("تم الرجوع للبيانات التجريبية");
     });
 
     document.getElementById("applyPromoBtn").addEventListener("click", () => {
@@ -242,7 +345,7 @@
         state.promoCode = null;
         state.discountRate = 0;
         renderCart();
-        showToast("كود الخصم غير صالح — جرّب WASL10");
+        showToast("كود الخصم غير صالح — جرّب RAFF10");
       }
     });
 
@@ -256,12 +359,12 @@
       const city = (document.getElementById("buyerCity").value || "").trim() || "غير محدد";
       const { subtotal, discount, total } = getTotals();
 
-      const lines = [`طلب جديد من متجر ${store.storeName}:`, `الاسم: ${buyer}`, `المدينة: ${city}`, ""];
+      const lines = [`طلب جديد من متجر ${store.storeName}:`, `الاسم: ${buyer}`, `المدينة/العنوان: ${city}`, ""];
       state.cart.forEach((qty, id) => {
-        const prod = (store.products || []).find((p) => p.id === id);
-        if (prod) lines.push(`• ${prod.name} × ${qty} = ${prod.price * qty}${currency}`);
+        const prod = state.products.find((p) => p.id === id);
+        if (prod) lines.push(`• ${prod.name} × ${qty} = ${Number((prod.price * qty).toFixed(2))}${currency}`);
       });
-      lines.push("", `المجموع الفرعي: ${subtotal}${currency}`);
+      lines.push("", `المجموع الفرعي: ${Number(subtotal.toFixed(2))}${currency}`);
       if (discount > 0 && state.promoCode) {
         lines.push(`الخصم (${state.promoCode}): −${discount}${currency}`);
       }
@@ -296,9 +399,28 @@
     });
   }
 
-  renderHeader();
-  renderFilters();
-  renderProducts();
-  updateCartBadge();
-  setupEvents();
+  async function init() {
+    renderHeader();
+    renderFilters();
+    renderProducts();
+    updateCartBadge();
+    setupEvents();
+
+    let savedUrl = "";
+    try {
+      savedUrl = localStorage.getItem(STORAGE_KEY) || "";
+    } catch {
+      savedUrl = "";
+    }
+    const targetUrl = savedUrl || (store.googleSheetUrl || "").trim();
+    if (targetUrl) {
+      try {
+        await syncFromSheet(targetUrl, false);
+      } catch {
+        setSyncBadge("error", "تعذّرت مزامنة الجدول — تُعرض النسخة المحلية");
+      }
+    }
+  }
+
+  init();
 })();

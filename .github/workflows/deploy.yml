@@ -30,10 +30,14 @@ jobs:
           test -f demo/index.html
           test -f demo/demo.css
           test -f demo/store-data.js
+          test -f demo/sheets-sync.js
           test -f demo/demo.js
+          test -f demo/template-products.csv
+          test -f assets/images/logo.jpg
           node --check config.js
           node --check app.js
           node --check demo/store-data.js
+          node --check demo/sheets-sync.js
           node --check demo/demo.js
 
   deploy:

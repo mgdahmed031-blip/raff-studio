@@ -1,9 +1,9 @@
-/* متجر نموذج حيّ — وَصل ستوديو */
+/* متجر نموذج حيّ — رَفّ ستوديو */
 .demo-banner {
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 0.85rem;
-  padding: 0.5rem 0;
+  background: var(--emerald);
+  color: #fbf9f5;
+  font-size: 0.86rem;
+  padding: 0.55rem 0;
 }
 
 .demo-banner-inner {
@@ -11,29 +11,67 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
 .demo-banner a {
-  color: #fde68a;
+  color: #f3ce84;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .store-hero {
-  padding: 2.25rem 0 1.5rem;
+  padding: 2.2rem 0 1.5rem;
   border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
 }
 
 .store-hero h1 {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.35rem;
   font-size: clamp(1.7rem, 3vw, 2.3rem);
+  color: var(--emerald);
 }
 
 .store-hero p {
   margin: 0;
   color: var(--ink-muted);
+}
+
+.sync-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sync-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--bg-soft);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+}
+
+.sync-status.live {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.sync-status.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fecaca;
 }
 
 .toolbar {
@@ -63,9 +101,9 @@
 }
 
 .filter-btn.active {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: var(--emerald);
+  color: #fbf9f5;
+  border-color: var(--emerald);
 }
 
 .search-input {
@@ -113,7 +151,7 @@
 }
 
 .product-body {
-  padding: 1.1rem;
+  padding: 1.15rem;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -122,14 +160,15 @@
 
 .product-cat {
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--accent);
+  font-weight: 700;
+  color: var(--gold-dark);
 }
 
 .product-body h2 {
   margin: 0;
   font-size: 1.05rem;
   line-height: 1.35;
+  color: var(--emerald);
 }
 
 .product-desc {
@@ -152,6 +191,7 @@
 .product-price {
   font-size: 1.2rem;
   font-weight: 700;
+  color: var(--emerald);
 }
 
 .product-unit {
@@ -179,8 +219,8 @@
   height: 22px;
   padding: 0 5px;
   border-radius: 999px;
-  background: #ffffff;
-  color: var(--accent);
+  background: var(--gold);
+  color: #ffffff;
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -189,7 +229,7 @@
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(28, 25, 23, 0.45);
+  background: rgba(15, 41, 34, 0.48);
   z-index: 90;
   display: flex;
   justify-content: flex-start;
@@ -287,7 +327,7 @@
 .summary-row.total {
   font-size: 1.12rem;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--emerald);
   padding-top: 0.35rem;
   border-top: 1px solid var(--border);
 }
@@ -306,13 +346,30 @@
   background: var(--bg);
 }
 
+.sheet-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.helper-note {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  background: var(--bg-soft);
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  margin: 0 0 0.85rem;
+  line-height: 1.6;
+}
+
 .toast {
   position: fixed;
   bottom: 1.25rem;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--emerald);
+  color: #fbf9f5;
   padding: 0.65rem 1.15rem;
   border-radius: var(--radius-sm);
   font-size: 0.9rem;

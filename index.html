@@ -3,27 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>وَصل ستوديو — متاجر رقمية سريعة بطلب مباشر عبر واتساب</title>
-  <meta name="description" content="نبني لك متجراً رقمياً عربياً سريعاً واحترافياً يستقبل الطلبات مباشرةً عبر واتساب، بدون تعقيد تقني وبدون رسوم استضافة شهرية.">
+  <title>رَفّ ستوديو — متجرك الرقمي تديره من جوالك عبر Google Sheet</title>
+  <meta name="description" content="نصمم لك متجراً رقمياً عربياً فاخراً وسريعاً تديره من جوالك عبر Google Sheet مجاناً بدون كود، وتستقبل طلباته جاهزة عبر واتساب.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="الرئيسية">
-        <span class="brand-mark" aria-hidden="true">و</span>
+        <img class="brand-logo" src="assets/images/logo.jpg" alt="شعار رَفّ ستوديو">
         <span>
-          <span id="brandName">وَصل ستوديو</span>
-          <span class="brand-sub" id="brandLatin">WASL STUDIO</span>
+          <span id="brandName">رَفّ ستوديو</span>
+          <span class="brand-sub" id="brandLatin">RAFF STUDIO</span>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="التنقل الرئيسي">
-        <a href="#why">لماذا نحن</a>
-        <a href="#how">كيف نعمل</a>
+        <a href="#sheets">إدارة من الجوال</a>
+        <a href="#why">المزايا</a>
+        <a href="#how">الخطوات</a>
         <a href="#pricing">الباقات</a>
-        <a href="#estimator">حاسبة التوفير</a>
-        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#faq">الأسئلة</a>
       </nav>
 
       <div class="header-actions">
@@ -37,21 +38,21 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="hero-eyebrow" id="heroLocation">اليمن · خدمة عن بُعد لجميع الدول العربية</p>
-          <h1>حوّل مشروعك إلى متجر رقمي يبيع عبر واتساب خلال أيام</h1>
+          <p class="hero-eyebrow" id="heroAudience">مصمَّم للمتاجر والمشاريع الصغيرة في العالم العربي</p>
+          <h1>متجرك الرقمي جاهز… وتعدّله من جوالك بدون أي كود</h1>
           <p class="hero-lead">
-            بدل ما يضيع العميل بين عشرات الرسائل للسؤال عن السعر والصورة، أعطه رابطاً واحداً أنيقاً وسريعاً يتصفح منه منتجاتك ويرسل لك الطلب مرتّباً جاهزاً على واتساب — بدون رسوم استضافة شهرية.
+            اعرض منتجاتك في رابط واحد سريع وأنيق يختار منه العميل ويُرسل الطلب مرتّباً إلى واتساب — وغيّر الأسعار أو أضف منتجات جديدة خلال ثوانٍ من جدول <strong>Google Sheet</strong> مجاني على جوالك.
           </p>
 
           <div class="hero-cta">
             <button class="btn btn-primary" type="button" data-open-order="store">ابدأ الآن واطلب متجرك</button>
-            <a class="btn btn-secondary" href="demo/index.html">شاهد نموذج متجر حيّ</a>
+            <a class="btn btn-secondary" href="demo/index.html">شاهد نموذج المتجر الحيّ</a>
           </div>
 
           <div class="hero-facts">
-            <div><strong>48–72 ساعة</strong> للتسليم</div>
+            <div><strong>تحديث تلقائي</strong> من Google Sheet</div>
+            <div><strong>48–72 ساعة</strong> مدة التسليم</div>
             <div><strong>$0</strong> رسوم استضافة</div>
-            <div><strong>100% عربي</strong> وسريع على الجوال</div>
           </div>
         </div>
 
@@ -61,25 +62,103 @@
               <div class="showcase-dots" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
-              <span>نموذج متجر «أصالة اليمن» التفاعلي</span>
+              <span>نموذج متجر «دار الأصالة» التفاعلي</span>
             </div>
             <div class="showcase-body">
               <div class="showcase-grid">
                 <div class="showcase-main">
-                  <img src="assets/images/honey.jpg" alt="نموذج عرض عسل سدر يمني داخل المتجر الرقمي">
+                  <img src="assets/images/honey.jpg" alt="نموذج عرض عسل سدر طبيعي داخل المتجر الرقمي">
                 </div>
                 <div class="showcase-tile">
-                  <img src="assets/images/coffee.jpg" alt="نموذج عرض بن يمني فاخر">
+                  <img src="assets/images/coffee.jpg" alt="نموذج عرض قهوة عربية مختصة">
                 </div>
                 <div class="showcase-tile">
-                  <img src="assets/images/oud.jpg" alt="نموذج عرض عطر عود طبيعي">
+                  <img src="assets/images/oud.jpg" alt="نموذج عرض عطر عود خشبي">
                 </div>
               </div>
               <div class="showcase-caption">
-                <span>يتضمن سلة شراء، بحث، تصنيفات، وكود خصم</span>
-                <a class="btn btn-whatsapp btn-sm" href="demo/index.html">افتح النموذج الحيّ</a>
+                <span>سلة شراء · بحث · خصم · مزامنة Google Sheet</span>
+                <a class="btn btn-whatsapp btn-sm" href="demo/index.html">افتح النموذج</a>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-emerald" id="sheets">
+      <div class="container sheets-layout">
+        <div>
+          <p class="section-kicker">أقوى ميزة في رَفّ ستوديو</p>
+          <h2>عدّل أسعارك ومنتجاتك من جوالك في 10 ثوانٍ</h2>
+          <p style="color:#d1dcd8; margin:0;">
+            بعد استلام متجرك لا تحتاج لمبرمج ولا للوحة تحكم معقدة. نربط متجرك بجدول <strong>Google Sheet</strong> مجاني باسمك:
+          </p>
+
+          <ul class="sheets-points">
+            <li>
+              <span class="sheets-check" aria-hidden="true">✓</span>
+              <span>افتح تطبيق <strong>Google Sheets</strong> على جوالك وغيّر رقم السعر فقط — يتحدّث المتجر للعملاء تلقائياً.</span>
+            </li>
+            <li>
+              <span class="sheets-check" aria-hidden="true">✓</span>
+              <span>أضف صفاً جديداً لإضافة منتج جديد، أو غيّر الحالة إلى «نفذت» لإخفائه مؤقتاً بدون حذفه.</span>
+            </li>
+            <li>
+              <span class="sheets-check" aria-hidden="true">✓</span>
+              <span>ملف بياناتك ملكك 100% على حسابك في Google وبدون أي اشتراك شهري.</span>
+            </li>
+          </ul>
+
+          <a class="btn btn-gold" href="demo/index.html">جرّب الربط داخل النموذج الحيّ</a>
+        </div>
+
+        <div class="sheet-mockup" aria-label="مثال جدول Google Sheet مرتبط بالمتجر">
+          <div class="sheet-mockup-bar">
+            <span>Google Sheets · منتجات المتجر</span>
+            <span>متزامن مباشرة</span>
+          </div>
+          <div class="sheet-table-wrap">
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>القسم</th>
+                  <th>السعر</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>عسل سدر طبيعي 1 كجم</td>
+                  <td>عسل طبيعي</td>
+                  <td>55</td>
+                  <td><span class="status-pill status-on">متوفر</span></td>
+                </tr>
+                <tr>
+                  <td>قهوة عربية مختصة</td>
+                  <td>القهوة</td>
+                  <td>18</td>
+                  <td><span class="status-pill status-on">متوفر</span></td>
+                </tr>
+                <tr>
+                  <td>عطر عود خشبي 100 مل</td>
+                  <td>عطور وهدايا</td>
+                  <td>42</td>
+                  <td><span class="status-pill status-on">متوفر</span></td>
+                </tr>
+                <tr>
+                  <td>مجموعة الضيافة الخاصة</td>
+                  <td>عطور وهدايا</td>
+                  <td>68</td>
+                  <td><span class="status-pill status-off">نفذت</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sheet-mockup-foot">
+            <span>أي تعديل هنا ← يظهر فوراً في متجرك</span>
+            <strong>بدون لمس أي كود</strong>
           </div>
         </div>
       </div>
@@ -88,26 +167,26 @@
     <section class="section section-alt" id="why">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">ليش تحتاج متجراً رقمياً الآن؟</p>
-          <h2>بيع أسرع، صورة أفخم، ووقت أقل في الردود المتكررة</h2>
-          <p>مصمّم خصيصاً للمتاجر والمشاريع الصغيرة في السوق العربي التي تعتمد على التحويل البنكي أو المحافظ الإلكترونية أو الدفع عند الاستلام.</p>
+          <p class="section-kicker">ليش تختار رَفّ ستوديو؟</p>
+          <h2>مصمَّم لواقع البيع العربي عبر السوشيال ميديا</h2>
+          <p>مناسب لأي متجر أو مشروع صغير في أي دولة عربية يعتمد على واتساب وإنستغرام وتيك توك في استقبال الطلبات.</p>
         </div>
 
         <div class="benefits-grid">
           <article class="benefit-card">
             <p class="benefit-num">01</p>
-            <h3>بدون بوابات دفع معقدة</h3>
-            <p>العميل يختار منتجاته من السلة ثم يرسل لك ملخص الطلب كاملاً على واتساب، وتستلم المبلغ بطريقتك المعتادة (تحويل، محفظة، أو عند الاستلام).</p>
+            <h3>استلام دفع بطريقتك</h3>
+            <p>بدون تعقيد بوابات الدفع أو العمولات. الزبون يرسل السلة جاهزة على واتساب وتستلم المبلغ بتحويل بنكي، محفظة إلكترونية، أو عند الاستلام.</p>
           </article>
           <article class="benefit-card">
             <p class="benefit-num">02</p>
-            <h3>سريع وخفيف على الإنترنت الضعيف</h3>
-            <p>صفحات نظيفة بدون إضافات ثقيلة أو قواعد بيانات بطيئة — تفتح فوراً على الجوال وتستهلك أقل باقة بيانات ممكنة.</p>
+            <h3>خفيف وسريع جداً على الجوال</h3>
+            <p>بدون خطوط خارجية ثقيلة أو إضافات بطيئة — المتجر يفتح فوراً على مختلف الشبكات العربية وباقات البيانات.</p>
           </article>
           <article class="benefit-card">
             <p class="benefit-num">03</p>
             <h3>بدون اشتراكات استضافة إلزامية</h3>
-            <p>نرفع متجرك على استضافة مجانية ومستقرة (GitHub Pages أو Cloudflare Pages)، وتستطيع ربط دومينك الخاص متى شئت.</p>
+            <p>ننشر متجرك على استضافة مجانية موثوقة وسريعة عالمياً (Cloudflare Pages أو Netlify)، مع إمكانية ربط دومين خاص لاحقاً.</p>
           </article>
         </div>
       </div>
@@ -116,25 +195,25 @@
     <section class="section" id="how">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">خطوات التنفيذ</p>
-          <h2>ثلاث خطوات واضحة من الفكرة إلى رابط جاهز للبيع</h2>
+          <p class="section-kicker">كيف نشتغل معك؟</p>
+          <h2>من الفكرة إلى متجر جاهز للبيع في 3 خطوات</h2>
         </div>
 
         <div class="steps-grid">
           <article class="step-item">
             <p class="step-num">الخطوة 1</p>
-            <h3>أرسل قائمة منتجاتك</h3>
-            <p>تشاركنا اسم المتجر، رقم الواتساب، الصور، والأسعار في رسالة واحدة منظمة (نرسل لك نموذجاً سهلاً لتعبئته).</p>
+            <h3>أرسل اسم متجرك ومنتجاتك</h3>
+            <p>تشاركنا شعارك، ألوانك المفضلة، رقم واتسابك، وقائمة المنتجات (نرسل لك جدولاً بسيطاً تعبيه من الجوال).</p>
           </article>
           <article class="step-item">
             <p class="step-num">الخطوة 2</p>
-            <h3>نبني ونضبط متجرك</h3>
-            <p>نصمم الواجهة بألوان هويتك، نفعّل التصنيفات والسلة والخصومات، ونختبر كل زر على شاشة الجوال قبل التسليم.</p>
+            <h3>نبني المتجر ونربطه بالجدول</h3>
+            <p>نصمم الواجهة بهويتك، نفعّل السلة والبحث والخصومات، ونربطه بجدول Google Sheet الخاص بك مع اختبار كامل.</p>
           </article>
           <article class="step-item">
             <p class="step-num">الخطوة 3</p>
-            <h3>استلم الرابط وابدأ البيع</h3>
-            <p>تضع الرابط في بايو إنستغرام وتيك توك وحالة واتساب، وتستلم طلبات مرتبة تحتوي على المنتج والكمية والإجمالي والمدينة.</p>
+            <h3>استلم الرابط وتحكّم بمتجرك</h3>
+            <p>تضع الرابط في حساباتك وتستقبل الطلبات مرتّبة على واتساب، وتعدّل الأسعار والمنتجات متى شئت من جوالك.</p>
           </article>
         </div>
       </div>
@@ -142,10 +221,17 @@
 
     <section class="section section-alt" id="pricing">
       <div class="container">
-        <div class="section-head">
-          <p class="section-kicker">الباقات والأسعار</p>
-          <h2>اختر الباقة المناسبة لحجم مشروعك</h2>
-          <p id="pricingNote">الأسعار المعروضة مقترحة مبدئياً ويمكن لصاحب المشروع اعتمادها أو تعديلها من ملف config.js.</p>
+        <div class="pricing-head-row">
+          <div class="section-head">
+            <p class="section-kicker">الباقات والأسعار</p>
+            <h2>استثمار بسيط… وبدون رسوم استضافة شهرية</h2>
+            <p id="pricingNote">أسعار مقترحة قابلة للتعديل — اختر عملتك لعرض السعر التقريبي.</p>
+          </div>
+
+          <div class="currency-switch">
+            <label for="currencySelect">العملة:</label>
+            <select id="currencySelect" aria-label="اختر العملة"></select>
+          </div>
         </div>
 
         <div class="pricing-grid" id="pricingGrid"></div>
@@ -156,8 +242,7 @@
       <div class="container">
         <div class="section-head">
           <p class="section-kicker">حاسبة توفير الوقت</p>
-          <h2>كم ساعة توفر شهرياً عند تحويل الاستفسارات لرابط متجر؟</h2>
-          <p>تقدير واقعي يعتمد على توفير 4 دقائق في المتوسط لكل طلب/استفسار بفضل عرض الأسعار والصور والسلة مسبقاً.</p>
+          <h2>كم ساعة توفر شهرياً عند إرسال رابط المتجر بدل الردود المتكررة؟</h2>
         </div>
 
         <div class="estimator-card">
@@ -181,15 +266,15 @@
 
           <div class="estimator-result">
             <div class="metric-row">
-              <span>الوقت المُوفَّر شهرياً (تقديري)</span>
+              <span>الوقت المُوفَّر شهرياً</span>
               <strong id="hoursSaved">40 ساعة</strong>
             </div>
             <div class="metric-row">
               <span>ما يعادل أيام عمل (8 ساعات/يوم)</span>
-              <strong id="daysSaved">5 أيام</strong>
+              <strong id="daysSaved">5 يوم</strong>
             </div>
             <div class="metric-row">
-              <span>الرسائل المجهزة تلقائياً شهرياً</span>
+              <span>الطلبات المرتّبة شهرياً</span>
               <strong id="monthlyOrders">600 طلب</strong>
             </div>
           </div>
@@ -201,25 +286,25 @@
       <div class="container">
         <div class="section-head">
           <p class="section-kicker">الأسئلة الشائعة</p>
-          <h2>إجابات سريعة قبل أن نبدأ</h2>
+          <h2>كل ما تحتاج معرفته قبل البدء</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item">
-            <summary>هل أحتاج خبرة تقنية لإدارة المتجر أو تعديل الأسعار؟</summary>
-            <p>لا أبداً. جميع المنتجات والأسعار والأقسام موجودة في ملف بيانات بسيط ومنظّم، ونعطيك دليلاً قصيراً مصوّراً لتعديل أي سعر أو إضافة منتج جديد خلال دقيقة واحدة.</p>
+            <summary>هل فعلاً أستطيع تعديل الأسعار من جوالي بنفسي؟</summary>
+            <p>نعم! في باقة «المتجر الذكي» نربط متجرك بجدول Google Sheet مجاني في حسابك. كل ما تحتاجه هو فتح التطبيق على جوالك وتعديل السعر أو اسم المنتج، ثم يتحدّث المتجر تلقائياً.</p>
           </details>
           <details class="faq-item">
-            <summary>هل توجد رسوم شهرية إجبارية بعد التسليم؟</summary>
-            <p>لا. باقتا «الانطلاقة» و«المتجر الكامل» تُدفعان مرة واحدة، والاستضافة مجانية على GitHub Pages. الاشتراك الشهري اختياري فقط لمن يرغب أن ندير التحديثات نيابةً عنه.</p>
+            <summary>هل تعمل الخدمة في جميع الدول العربية؟</summary>
+            <p>نعم بالكامل. المتجر يدعم أي عملة عربية أو عالمية وأي رمز دولة لرقم واتساب، والتنفيذ والتسليم يتم عن بُعد أينما كنت.</p>
           </details>
           <details class="faq-item">
-            <summary>هل يمكنني ربط دومين خاص مثل myshop.com لاحقاً؟</summary>
-            <p>نعم، بكل سهولة. يمكنك البدء فوراً بالرابط المجاني، ومتى قررت شراء دومين خاص نربطه بمتجرك بدون إعادة بناء أي شيء.</p>
+            <summary>هل هناك اشتراك شهري إجباري بعد التسليم؟</summary>
+            <p>لا. تدفع مرة واحدة لتجهيز المتجر، والاستضافة مجانية على منصات موثوقة مثل Cloudflare Pages أو Netlify. الاشتراك الشهري اختياري فقط لمن يرغب أن نتابع ونحدّث المتجر نيابةً عنه.</p>
           </details>
           <details class="faq-item">
-            <summary>كيف يتم الدفع والتسليم؟</summary>
-            <p>يُتفق على طريقة الدفع المناسبة لك (تحويل بنكي، محفظة إلكترونية، أو حسب الاتفاق) مباشرةً عند تأكيد الطلب، وتستلم رابط معاينة حيّاً قبل الاعتماد النهائي.</p>
+            <summary>هل يمكنني إضافة دومين خاص باسم متجري؟</summary>
+            <p>نعم، يمكنك البدء بالرابط المجاني فوراً، ومتى اشتريت دومين خاصاً نربطه بمتجرك بسهولة بدون إعادة البناء.</p>
           </details>
         </div>
       </div>
@@ -227,11 +312,12 @@
 
     <section class="cta-band">
       <div class="container">
-        <h2>جاهز تحوّل متجرك لرابط احترافي؟</h2>
-        <p>شاهد النموذج الحيّ أولاً، ثم أرسل لنا تفاصيل مشروعك لنبدأ التجهيز مباشرةً.</p>
+        <img class="cta-logo" src="assets/images/logo.jpg" alt="شعار رَفّ ستوديو">
+        <h2>جاهز تنقل متجرك إلى رَفّ احترافي؟</h2>
+        <p>جرّب نموذج المتجر الحيّ وجرّب ربط Google Sheet، ثم أرسل لنا طلبك لنبدأ التجهيز.</p>
         <div class="hero-cta">
-          <button class="btn btn-primary" type="button" data-open-order="store">أرسل طلبك الآن</button>
-          <a class="btn btn-secondary" href="demo/index.html">تصفّح نموذج المتجر</a>
+          <button class="btn btn-gold" type="button" data-open-order="store">اطلب متجرك الآن</button>
+          <a class="btn btn-ghost-light" href="demo/index.html">تصفّح نموذج المتجر</a>
         </div>
       </div>
     </section>
@@ -239,11 +325,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span id="footerCopy">© 2026 وَصل ستوديو — جميع الحقوق محفوظة</span>
-      <div style="display:flex; gap:1rem;">
+      <span id="footerCopy">© 2026 رَفّ ستوديو — جميع الحقوق محفوظة</span>
+      <div style="display:flex; gap:1.1rem;">
         <a href="demo/index.html">النموذج التفاعلي</a>
+        <a href="#sheets">Google Sheet</a>
         <a href="#pricing">الباقات</a>
-        <a href="#faq">الأسئلة الشائعة</a>
       </div>
     </div>
   </footer>
@@ -258,8 +344,8 @@
 
       <form class="form-grid" id="orderForm">
         <div class="field">
-          <label for="clientName">اسمك أو اسم المشروع</label>
-          <input id="clientName" type="text" required maxlength="80" placeholder="مثال: متجر الأصالة للعسل">
+          <label for="clientName">اسمك أو اسم المتجر</label>
+          <input id="clientName" type="text" required maxlength="80" placeholder="مثال: دار الأصالة">
         </div>
 
         <div class="field">
@@ -269,12 +355,12 @@
 
         <div class="field">
           <label for="clientCategory">مجال المشروع</label>
-          <input id="clientCategory" type="text" maxlength="80" placeholder="مثال: عطور، ملابس، مخبوزات، هواتف...">
+          <input id="clientCategory" type="text" maxlength="80" placeholder="مثال: عطور، عسل، ملابس، إلكترونيات...">
         </div>
 
         <div class="field">
           <label for="clientNotes">ملاحظات أو عدد المنتجات التقريبي</label>
-          <textarea id="clientNotes" rows="3" maxlength="400" placeholder="مثال: لدي نحو 15 منتجاً وأريد ألواناً دافئة"></textarea>
+          <textarea id="clientNotes" rows="3" maxlength="400" placeholder="مثال: لدي 20 منتجاً وأرغب في ربط Google Sheet للتعديل من الجوال"></textarea>
         </div>
 
         <button class="btn btn-whatsapp btn-full" type="submit" id="submitOrderBtn">تجهيز رسالة الطلب لواتساب</button>
