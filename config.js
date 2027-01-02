@@ -9,7 +9,7 @@ window.RAFF_CONFIG = {
   audienceLine: "مصمَّم للمتاجر والمشاريع الصغيرة في العالم العربي",
   // ضع رقم واتسابك بصيغة دولية بدون + أو مسافات (مثال: XXXXXXXXXXX)
   // طالما القيمة تحتوي على X سيُنسخ نص الطلب بأمان بدلاً من فتح رقم وهمي
-  whatsappNumber: "XXXXXXXXXXX",
+  whatsappNumber: "967778631889",
   email: "hello@example.com",
   defaultCurrency: "USD",
   currencies: {
@@ -25,7 +25,7 @@ window.RAFF_CONFIG = {
       id: "starter",
       name: "باقة الانطلاقة",
       badge: "للمشاريع الجديدة",
-      priceUsd: 49,
+      priceUsd: 69,
       period: "دفعة واحدة",
       description: "صفحة متجر واحدة أنيقة وسريعة تعرض منتجاتك الأساسية وتوصل الطلبات مباشرةً لواتساب.",
       features: [
@@ -41,7 +41,7 @@ window.RAFF_CONFIG = {
       id: "store",
       name: "باقة المتجر الذكي",
       badge: "الأكثر طلباً",
-      priceUsd: 99,
+      priceUsd: 119,
       period: "دفعة واحدة",
       description: "متجر كامل مرتبط بـ Google Sheet — عدّل السعر أو أضف منتجاً من جوالك ويتحدث متجرك تلقائياً بدون كود.",
       features: [
@@ -57,7 +57,7 @@ window.RAFF_CONFIG = {
       id: "care",
       name: "باقة النمو والمتابعة",
       badge: "شراكة شهرية",
-      priceUsd: 29,
+      priceUsd: 49,
       period: "شهرياً (اختياري)",
       description: "نتابع متجرك شهرياً، نصمم صفحات العروض الموسمية، ونحسّن السرعة والظهور في البحث.",
       features: [
